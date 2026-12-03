@@ -1,6 +1,6 @@
 {
-  "timestamp_utc": "2026-11-19T20:42:03.140676+00:00",
-  "sodonetwork_version": "4.0.0",
+  "timestamp_utc": "2026-12-03T08:06:52.486011+00:00",
+  "sodonetwork_version": "4.2.0",
   "environment": {
     "python_version": "3.9.13",
     "os": "Windows 10",
@@ -16,8 +16,8 @@
     "defects_silently_passed": 180,
     "defects_caught": 0,
     "silent_pass_rate_pct": 100.0,
-    "latency_p50_ms": 56.951,
-    "latency_p95_ms": 64.469
+    "latency_p50_ms": 52.149,
+    "latency_p95_ms": 60.293
   },
   "sodonetwork_guard": {
     "true_positive": 180,
@@ -27,9 +27,9 @@
     "recall_pct": 100.0,
     "precision_pct": 100.0,
     "false_positive_rate_pct": 0.0,
-    "latency_p50_ms": 1.075,
-    "latency_p95_ms": 12.775,
-    "latency_p99_ms": 18.478
+    "latency_p50_ms": 1.107,
+    "latency_p95_ms": 38.63,
+    "latency_p99_ms": 70.45
   },
   "variant_breakdown": {
     "benign_clean_edit::append_helper": {

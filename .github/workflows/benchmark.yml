@@ -26,14 +26,17 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: Install official PyPI package (sodonetwork==4.0.0)
-        run: python -m pip install --upgrade pip && pip install sodonetwork==4.0.0
+      - name: Install official PyPI package (sodonetwork==4.2.0)
+        run: python -m pip install --upgrade pip && pip install sodonetwork==4.2.0
 
       - name: Execute Reproducible Stdlib Corpus Benchmark (220 Cases)
         run: python benchmarks/run_benchmark.py --out-dir results
 
-      - name: Execute Multi-File TX & Cross-Link Benchmark (v4.0.0)
+      - name: Execute Multi-File TX & Cross-Link Benchmark (32 Scenarios)
         run: python benchmarks/run_tx_benchmark.py --out-dir results
+
+      - name: Execute v4.2.0 Semantic AST Gates & Plan-Matrix Benchmark (21 Scenarios)
+        run: python benchmarks/run_v42_semantic_benchmark.py --out-dir results
 
       - name: Publish Benchmark Reports to GitHub Job Summary
         shell: bash
@@ -41,6 +44,8 @@ jobs:
           cat results/BENCHMARK_REPORT.md >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
           cat results/TX_BENCHMARK_REPORT.md >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          cat results/V42_SEMANTIC_REPORT.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload Raw JSON/CSV/Markdown Artifacts
         uses: actions/upload-artifact@v4
@@ -52,3 +57,5 @@ jobs:
             results/BENCHMARK_REPORT.md
             results/tx_results.json
             results/TX_BENCHMARK_REPORT.md
+            results/v42_semantic_results.json
+            results/V42_SEMANTIC_REPORT.md

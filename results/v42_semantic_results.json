@@ -1,0 +1,205 @@
+{
+  "timestamp_utc": "2026-12-03T08:06:53.629747+00:00",
+  "sodonetwork_version": "4.2.0",
+  "environment": {
+    "python_version": "3.9.13",
+    "os": "Windows 10",
+    "machine": "AMD64"
+  },
+  "metrics": {
+    "total_scenarios": 21,
+    "passed": 21,
+    "failed": 0,
+    "pass_rate_pct": 100.0,
+    "latency_p50_ms": 1.564,
+    "latency_p95_ms": 4.776
+  },
+  "categories": {
+    "consumer_callsite": {
+      "total": 11,
+      "passed": 11
+    },
+    "sibling_symmetry": {
+      "total": 4,
+      "passed": 4
+    },
+    "plan_matrix": {
+      "total": 4,
+      "passed": 4
+    },
+    "feedback_and_mcp": {
+      "total": 2,
+      "passed": 2
+    }
+  },
+  "records": [
+    {
+      "category": "consumer_callsite",
+      "case": "omit_critical_default_param",
+      "expected": "BLOCK",
+      "passed_assertion": true,
+      "latency_ms": 1.564,
+      "detail": "[FAIL-CLOSED: CONSUMER_CALLSITE_OMISSION] 1 callsite(s) omit critical defaulted parameter(s) (first: admin_routes.py:3 mint_session_token() missing 'session_epoch'=1). Pass explici"
+    },
+    {
+      "category": "consumer_callsite",
+      "case": "explicit_kwarg_pass",
+      "expected": "ALLOW",
+      "passed_assertion": true,
+      "latency_ms": 1.257,
+      "detail": ""
+    },
+    {
+      "category": "consumer_callsite",
+      "case": "positional_arg_pass",
+      "expected": "ALLOW",
+      "passed_assertion": true,
+      "latency_ms": 1.261,
+      "detail": ""
+    },
+    {
+      "category": "consumer_callsite",
+      "case": "kwargs_forwarding_pass",
+      "expected": "ALLOW",
+      "passed_assertion": true,
+      "latency_ms": 1.33,
+      "detail": ""
+    },
+    {
+      "category": "consumer_callsite",
+      "case": "benign_utility_defaults_zero_fpr",
+      "expected": "ALLOW",
+      "passed_assertion": true,
+      "latency_ms": 0.226,
+      "detail": ""
+    },
+    {
+      "category": "consumer_callsite",
+      "case": "diff_added_sensitive_param_omission",
+      "expected": "BLOCK",
+      "passed_assertion": true,
+      "latency_ms": 2.006,
+      "detail": "[FAIL-CLOSED: CONSUMER_CALLSITE_OMISSION] 1 callsite(s) omit critical defaulted parameter(s) (first: admin_routes.py:3 create_item() missing 'owner_id'=None). Pass explicitly or se"
+    },
+    {
+      "category": "consumer_callsite",
+      "case": "cross_class_receiver_zero_fpr",
+      "expected": "ALLOW",
+      "passed_assertion": true,
+      "latency_ms": 2.212,
+      "detail": ""
+    },
+    {
+      "category": "consumer_callsite",
+      "case": "target_class_method_omission",
+      "expected": "BLOCK",
+      "passed_assertion": true,
+      "latency_ms": 2.208,
+      "detail": "[FAIL-CLOSED: CONSUMER_CALLSITE_OMISSION] 1 callsite(s) omit critical defaulted parameter(s) (first: repos.py:13 TenantRepo.fetch() missing 'tenant_id'=None). Pass explicitly or se"
+    },
+    {
+      "category": "consumer_callsite",
+      "case": "classmethod_staticmethod_valid_zero_fpr",
+      "expected": "ALLOW",
+      "passed_assertion": true,
+      "latency_ms": 2.617,
+      "detail": ""
+    },
+    {
+      "category": "consumer_callsite",
+      "case": "classmethod_omission_blocked",
+      "expected": "BLOCK",
+      "passed_assertion": true,
+      "latency_ms": 2.498,
+      "detail": "[FAIL-CLOSED: CONSUMER_CALLSITE_OMISSION] 1 callsite(s) omit critical defaulted parameter(s) (first: deco_svc.py:17 Svc.from_env() missing 'tenant_id'=None). Pass explicitly or set"
+    },
+    {
+      "category": "consumer_callsite",
+      "case": "from_pkg_import_module_omission",
+      "expected": "BLOCK",
+      "passed_assertion": true,
+      "latency_ms": 2.702,
+      "detail": "[FAIL-CLOSED: CONSUMER_CALLSITE_OMISSION] 1 callsite(s) omit critical defaulted parameter(s) (first: pkg_caller.py:3 mint_session_token() missing 'session_epoch'=1). Pass explicitl"
+    },
+    {
+      "category": "sibling_symmetry",
+      "case": "password_reset_asymmetry_blocked",
+      "expected": "BLOCK",
+      "passed_assertion": true,
+      "latency_ms": 0.51,
+      "detail": "[FAIL-CLOSED: SIBLING_STATE_ASYMMETRY] 1 sibling state asymmetry(ies) detected (first: reset_tenant_password_by_admin() at line 6 in family 'mutation:tenant_password' omits critica"
+    },
+    {
+      "category": "sibling_symmetry",
+      "case": "symmetric_siblings_allowed",
+      "expected": "ALLOW",
+      "passed_assertion": true,
+      "latency_ms": 0.309,
+      "detail": ""
+    },
+    {
+      "category": "sibling_symmetry",
+      "case": "delegating_sibling_allowed",
+      "expected": "ALLOW",
+      "passed_assertion": true,
+      "latency_ms": 0.196,
+      "detail": ""
+    },
+    {
+      "category": "sibling_symmetry",
+      "case": "docstring_and_unrelated_verbs_zero_fpr",
+      "expected": "ALLOW",
+      "passed_assertion": true,
+      "latency_ms": 0.147,
+      "detail": ""
+    },
+    {
+      "category": "plan_matrix",
+      "case": "incomplete_plan_blocked",
+      "expected": "BLOCK",
+      "passed_assertion": true,
+      "latency_ms": 4.724,
+      "detail": ""
+    },
+    {
+      "category": "plan_matrix",
+      "case": "complete_plan_verified",
+      "expected": "ALLOW",
+      "passed_assertion": true,
+      "latency_ms": 1.321,
+      "detail": ""
+    },
+    {
+      "category": "plan_matrix",
+      "case": "post_seal_tamper_blocked",
+      "expected": "BLOCK",
+      "passed_assertion": true,
+      "latency_ms": 0.541,
+      "detail": ""
+    },
+    {
+      "category": "plan_matrix",
+      "case": "blind_audit_brief_yaml",
+      "expected": "ALLOW",
+      "passed_assertion": true,
+      "latency_ms": 4.776,
+      "detail": ""
+    },
+    {
+      "category": "feedback_and_mcp",
+      "case": "non_destructive_templates_and_id_header_parse",
+      "expected": "ALLOW",
+      "passed_assertion": true,
+      "latency_ms": 1.841,
+      "detail": ""
+    },
+    {
+      "category": "feedback_and_mcp",
+      "case": "mcp_13_tools_including_plan_matrix",
+      "expected": "ALLOW",
+      "passed_assertion": true,
+      "latency_ms": 103.736,
+      "detail": "tools=13"
+    }
+  ]
+}
