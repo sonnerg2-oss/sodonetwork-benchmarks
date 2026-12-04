@@ -9,6 +9,20 @@ Independent, reproducible benchmark suite evaluating **`sodonetwork`** (`verify_
 
 ---
 
+## 34-Second Live Proof (`sodonetwork==4.2.0` — Zero Mocks)
+
+An autonomous agent quietly cuts a billing function short with `# ... omitted for brevity ...` — `python -m py_compile` silently returns **Exit 0**, `sodo --tx-verify` blocks it **FAIL-CLOSED**, and `sodo --tx-rollback` restores every file byte-for-byte to its exact original SHA-256 hash in one command:
+
+![SodoNetwork v4.2.0 Live Truncation Catch & One-Command Rollback Demo](assets/sodonetwork_v42_demo.gif)
+
+Run this exact demo locally in one command:
+```bash
+pip install sodonetwork==4.2.0
+python benchmarks/demo_truncation_rollback.py --live
+```
+
+---
+
 ## Why This Repository Exists
 
 Most AI tooling claims rely on cherry-picked demos or self-referential metrics. This repository is designed to avoid self-benchmarking bias:
@@ -20,9 +34,9 @@ Most AI tooling claims rely on cherry-picked demos or self-referential metrics. 
 
 ---
 
-## Results Progression: `v3.6.1` → `v3.6.2` → `v4.0.0` (`220` AST-Valid Stdlib Cases + `32` Multi-File TX Scenarios)
+## Results Progression: `v3.6.1` → `v3.6.2` → `v4.0.0` → `v4.2.0` (`273` Total Scenarios: `220` Stdlib + `32` TX + `21` Semantic AST & Plan-Matrix)
 
-> Full reproducible outputs (`v4.0.0`): [`results/BENCHMARK_REPORT.md`](results/BENCHMARK_REPORT.md) | [`results/TX_BENCHMARK_REPORT.md`](results/TX_BENCHMARK_REPORT.md) | Raw JSON: [`results/latest_results.json`](results/latest_results.json) & [`results/tx_results.json`](results/tx_results.json)
+> Full reproducible outputs (`v4.2.0`): [`results/BENCHMARK_REPORT.md`](results/BENCHMARK_REPORT.md) | [`results/TX_BENCHMARK_REPORT.md`](results/TX_BENCHMARK_REPORT.md) | [`results/V42_SEMANTIC_REPORT.md`](results/V42_SEMANTIC_REPORT.md) | Raw JSON: [`results/latest_results.json`](results/latest_results.json), [`results/tx_results.json`](results/tx_results.json) & [`results/v42_semantic_results.json`](results/v42_semantic_results.json)
 
 ### Suite 1 — Python Standard Library Mutation Guard (`220` AST-Valid Cases)
 
@@ -59,9 +73,11 @@ In `v3.6.2`, `verify_code_mutation_integrity` was upgraded to strip quoted strin
 ```bash
 git clone https://github.com/sonnerg2-oss/sodonetwork-benchmarks.git
 cd sodonetwork-benchmarks
-pip install sodonetwork==4.0.0
+pip install sodonetwork==4.2.0
+python benchmarks/demo_truncation_rollback.py --live
 python benchmarks/run_benchmark.py
 python benchmarks/run_tx_benchmark.py
+python benchmarks/run_v42_semantic_benchmark.py
 ```
 
 Raw outputs will be written to `results/latest_results.json`, `results/latest_cases.csv`, and `results/BENCHMARK_REPORT.md`.

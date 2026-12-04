@@ -38,6 +38,9 @@ jobs:
       - name: Execute v4.2.0 Semantic AST Gates & Plan-Matrix Benchmark (21 Scenarios)
         run: python benchmarks/run_v42_semantic_benchmark.py --out-dir results
 
+      - name: Verify Live Truncation Catch & One-Command Atomic Rollback Demo
+        run: python benchmarks/demo_truncation_rollback.py
+
       - name: Publish Benchmark Reports to GitHub Job Summary
         shell: bash
         run: |
