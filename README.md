@@ -40,13 +40,15 @@ Most AI tooling claims rely on cherry-picked demos or self-referential metrics. 
 
 ### Suite 1 — Python Standard Library Mutation Guard (`220` AST-Valid Cases)
 
-| Metric | Control (`py_compile` alone) | `sodonetwork==3.6.1` | `sodonetwork==3.6.2` | `sodonetwork==4.0.0` |
-| :--- | :---: | :---: | :---: | :---: |
-| AST-Valid Defect Cases Evaluated | 180 | 180 | 180 | **180** |
-| Defects Silently Passed | **180 / 180 (100.0%)** | 60 / 180 | 0 / 180 | **0 / 180** |
-| Defects Blocked (Recall / TPR) | 0 / 180 (0.0%) | 120 / 180 (66.67%) | 180 / 180 (100.0%) | **180 / 180 (100.0%)** |
-| Benign Edits Blocked (FPR) | — | 0 / 40 (0.0%) | 0 / 40 (0.0%) | **0 / 40 (0.0%)** |
-| Precision | — | 100.0% | 100.0% | **100.0%** |
+| Metric | Control (`py_compile` alone) | `sodonetwork==3.6.1` | `sodonetwork==3.6.2` | `sodonetwork==4.0.0` | `sodonetwork==4.2.0` |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| AST-Valid Defect Cases Evaluated | 180 | 180 | 180 | 180 | **180** |
+| Defects Silently Passed | **180 / 180 (100.0%)** | 60 / 180 | 0 / 180 | 0 / 180 | **0 / 180** |
+| Defects Blocked (Recall / TPR) | 0 / 180 (0.0%) | 120 / 180 (66.67%) | 180 / 180 (100.0%) | 180 / 180 (100.0%) | **180 / 180 (100.0%)** |
+| Benign Edits Blocked (FPR) | — | 0 / 40 (0.0%) | 0 / 40 (0.0%) | 0 / 40 (0.0%) | **0 / 40 (0.0%)** |
+| Precision | — | 100.0% | 100.0% | 100.0% | **100.0%** |
+
+> In `sodonetwork==4.2.0`, Suite 1 remains **`180 / 180` Recall (`100.0%`)** with **`0 / 40` FPR (`0.0%`)** alongside Suites 2 & 3 (`273 / 273` total scenarios — GitHub Actions `Run #47347029364`).
 
 ### Suite 2 — `v4.0.0 TX` Update Architecture (`32` Multi-File & Polyglot Scenarios)
 
@@ -57,6 +59,14 @@ Tests `sodonetwork==4.0.0` across 7 languages (`.py`, `.ts`, `.php`, `.kt`, `.go
 - **`cross_link_coordinated_pass` (`6/6`):** Staging and updating File B in the same transaction resolves cross-link references (`0` broken) and passes cleanly.
 - **`atomic_rollback` (`3/3`):** Byte-exact SHA-256 restoration of modified files, orphan new file removal, and `--auto-rollback` on hanging-code commit failure.
 - **`scope_and_honesty` (`3/3`):** `core/data/**` and `infra/**` blocked fail-closed; unmatched queue markers honestly reported as `UNVERIFIED`.
+
+### Suite 3 — `v4.2.0` Semantic AST Gates, Plan-Matrix & Blind Audit (`21` Scenarios)
+
+Tests `sodonetwork==4.2.0` semantic AST call-site completeness, sibling method state symmetry, multi-file plan-matrix locking, and read-only blind audit evidence (**`21 / 21 PASS` (`100.0%`)**, **`0.0%` FPR**, **`p50: 1.56 ms`**, **`p95: 4.78 ms`** — GitHub Actions `Run #47347029364`):
+- **`consumer_callsite` (`11/11`):** Receiver/import-scoped AST call-site scanning blocks silent omission of critical defaulted parameters (`CONSUMER_CALLSITE_OMISSION`) with `0%` false positives on valid kwargs, positional args, forwarding, and utility defaults.
+- **`sibling_symmetry` (`4/4`):** Detects asymmetric state updates across sibling action methods in the same verb family (`SIBLING_STATE_ASYMMETRY`) while allowing delegating or unrelated-verb methods.
+- **`plan_matrix` (`4/4`):** Enforces upfront multi-file `--plan-lock`, blocks incomplete plans and post-seal tampering via `--plan-check`, and emits zero-prose `--audit-brief` YAML for `Author != Auditor` blind cross-audits.
+- **`feedback_and_mcp` (`2/2`):** Verifies non-destructive template initialization/ID header parsing and `13`-tool stdlib MCP server registration including `sodo_plan_matrix`.
 
 ### How Benchmark Evidence Drove `v3.6.2`
 Running the `v3.6.1` suite uncovered **3 real detection blind spots** when LLM truncation did not shrink file size by >35%:
